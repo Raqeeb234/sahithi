@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Birthday Surprise 🧸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Caveat:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login">
+  <!-- Decorative layers: balloons, stars and sparkles float here; the canvas draws confetti and fireworks -->
+  <div id="bg" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- PAGE 1: LOGIN -->
+    <section class="page active show" id="page1" aria-labelledby="h1">
+      <div class="card">
+        <div class="teddy" id="loginTeddy" data-teddy="wave"></div>
+        <h1 id="h1" tabindex="-1">Hey there!</h1>
+        <p class="sub">A tiny surprise is waiting for you...</p>
+        <p class="hint">Name: <b>Sahithi</b> &nbsp;·&nbsp; Secret ID: <b>RSD1</b></p>
+        <form id="loginForm" autocomplete="off">
+          <label for="nameIn">Your name</label>
+          <input id="nameIn" type="text" placeholder="Enter your name" required>
+          <label for="idIn">Secret ID</label>
+          <input id="idIn" type="text" placeholder="Enter your secret ID" required>
+          <p class="err" id="loginMsg" role="alert"></p>
+          <button class="btn" type="submit">Open My Surprise ✨</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 2: IDENTITY CONFIRMATION -->
+    <section class="page" id="page2" aria-labelledby="h2">
+      <div class="card">
+        <div class="teddy" data-teddy="wave"></div>
+        <h2 id="h2" tabindex="-1">Are you really Sahithi?</h2>
+        <p class="sub">Raqeeb wants to make sure this birthday surprise is for you!</p>
+        <div class="row" id="confirmBtns">
+          <button class="btn" id="yesBtn" type="button">YES</button>
+          <button class="btn alt" id="noBtn" type="button">NO 🙈</button>
+        </div>
+        <p class="pop" id="yesMsg" hidden>Yayyy! Thank you, Sahithi! I knew it was you! 🧸</p>
+        <div id="noBox" hidden>
+          <p class="pop">Ohhh! Then who are you? 😂</p>
+          <form id="whoForm" autocomplete="off">
+            <label for="whoIn">Your name, mystery person</label>
+            <input id="whoIn" type="text" placeholder="Type your name" required>
+            <button class="btn" type="submit">Tell Teddy 🧸</button>
+          </form>
+          <p class="pop" id="whoMsg" hidden></p>
+          <button class="btn alt" id="backBtn" type="button" hidden>← Back to the question</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: BIRTHDAY CELEBRATION -->
+    <section class="page" id="page3" aria-labelledby="h3">
+      <div class="card wide">
+        <div class="row tight">
+          <div class="cake-slot" data-cake></div>
+          <div class="teddy" data-teddy="gift"></div>
+        </div>
+        <h2 id="h3" tabindex="-1" class="big">HAPPIEST BIRTHDAY, SAHITHIII! 🎂</h2>
+        <p class="msg" id="bdayMsg"></p>
+        <button class="btn" type="button" data-go="4">There's Something For You 🎁</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: SMILE PAGE (text only) -->
+    <section class="page" id="page4" aria-labelledby="h4">
+      <div class="card">
+        <h2 id="h4" tabindex="-1" class="big">Waittt! This page won't open properly without your cute smile!</h2>
+        <button class="btn" type="button" data-go="5">Next ✨</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CAKE -->
+    <section class="page" id="page5" aria-label="Birthday cake">
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="card">
+        <button class="cake-btn" id="bigCake" type="button" aria-label="Tap the cake to blow out the candles">
+          <span data-cake></span>
+        </button>
+        <div class="teddy still" data-teddy="party"></div>
+        <p class="sub" id="cakeHint">Tap the cake to blow out the candles 🕯️</p>
+        <button class="btn" type="button" data-go="6" id="toLetter" hidden>One Last Thing 💌</button>
+      </div>
+    </section>
+
+    <!-- PAGE 6: LETTER -->
+    <section class="page" id="page6" aria-labelledby="h6">
+      <div class="card wide">
+        <div class="teddy" data-teddy="envelope"></div>
+        <h2 id="h6" tabindex="-1">A Little Note For You, Sahithi</h2>
+        <button class="env" id="env" type="button" aria-controls="letter" aria-expanded="false">
+          <span class="env-flap"></span><span class="env-text">Tap to open</span>
+        </button>
+        <article class="letter" id="letter" hidden>
+          <h3>The Last Little Surprise</h3>
+          <p>Oyeee Sahithiii!</p>
+          <p>Waittt... you're already at the last page? How fast did you finish everything?</p>
+          <p>I hope you smiled at least a little while going through all these surprises.</p>
+          <p>Well, mission accomplished if I managed to make you smile! Hehe.</p>
+          <p>Keep laughing, enjoy the little moments, and never stop being your wonderfully crazy self!</p>
+          <p>And remember...</p>
+          <p>Your smile is free, so please don't make it a rare edition!</p>
+          <p>Stay happy, keep shining, and have the most amazing birthday ever!</p>
+          <p>Happy Birthday once again, Sahithiii!</p>
+        </article>
+        <button class="btn" type="button" data-go="7" id="toFinal" hidden>One More Thing ✨</button>
+      </div>
+    </section>
+
+    <!-- PAGE 7: FINAL HAPPY BIRTHDAY -->
+    <section class="page" id="page7" aria-labelledby="h7">
+      <div class="card wide">
+        <div class="row tight">
+          <div class="cake-slot" data-cake></div>
+          <div class="teddy" data-teddy="party"></div>
+        </div>
+        <h2 id="h7" tabindex="-1" class="big">Once again...<br>Happy Birthday, Sahithiii! 🎂</h2>
+        <button class="btn" type="button" id="againBtn">Celebrate again 🎉</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable cake markup (cloned into every [data-cake] by script.js) -->
+  <template id="cake-tpl">
+    <div class="cake" role="img" aria-label="Birthday cake with candles">
+      <div class="candles"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="tier t1"></div><div class="tier t2"></div><div class="plate"></div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* ===== Sahithi's Birthday Surprise — style.css ===== */
+:root {
+  --pink: #ff8fb8; --deep: #d6336c; --cream: #fff6f0; --ink: #5a2a45;
+  --glow: 0 6px 22px rgba(214, 51, 108, .45);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Quicksand', system-ui, sans-serif; color: var(--ink); overflow: hidden;
+  background: linear-gradient(135deg, #ffe0ec, #fff0d6, #d9f1ff, #ebdfff, #ffe0ec);
+  background-size: 300% 300%; animation: bgshift 18s ease infinite;
+}
+@keyframes bgshift { 50% { background-position: 100% 100%; } }
+h1, h2, h3, .btn { font-family: 'Baloo 2', cursive; }
+h1, h2 { color: var(--deep); line-height: 1.15; outline: none; font-size: clamp(1.5rem, 6vw, 2.2rem); }
+h2.big { font-size: clamp(1.4rem, 5.6vw, 2.1rem); }
+.sub { font-weight: 700; opacity: .85; }
+
+/* decorative layers */
+#bg, #fx { position: fixed; inset: 0; pointer-events: none; }
+#bg { z-index: 0; overflow: hidden; }
+#fx { z-index: 50; width: 100%; height: 100%; }
+.fl { position: absolute; bottom: -60px; animation: rise linear forwards; }
+@keyframes rise {
+  0% { transform: translate(0, 0) rotate(-8deg); opacity: 0; }
+  10% { opacity: .9; }
+  50% { transform: translate(24px, -55vh) rotate(8deg); }
+  100% { transform: translate(-12px, -115vh) rotate(-8deg); opacity: 0; }
+}
+
+/* pages and smooth transitions */
+main { position: relative; z-index: 1; height: 100%; }
+.page {
+  position: absolute; inset: 0; display: none; padding: 14px; overflow-y: auto;
+  opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .38s ease, transform .38s ease;
+}
+.page.active { display: flex; }
+.page.show { opacity: 1; transform: none; }
+.card {
+  margin: auto; width: min(100%, 440px); padding: clamp(14px, 3vh, 26px); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.6vh, 14px);
+  background: rgba(255, 255, 255, .78); backdrop-filter: blur(6px);
+  border: 3px solid #fff; border-radius: 32px; box-shadow: 0 12px 40px rgba(255, 120, 170, .3);
+}
+.card.wide { width: min(100%, 560px); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; width: 100%; }
+.row.tight { flex-wrap: nowrap; gap: 8px; }
+
+/* teddies */
+.teddy { height: clamp(110px, 21vh, 170px); animation: bob 3s ease-in-out infinite; }
+.teddy.small { height: clamp(80px, 14vh, 110px); }
+.teddy svg { height: 100%; width: auto; overflow: visible; }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(2deg); } }
+.eye { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+@keyframes blink { 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.wave-arm { transform-origin: 150px 140px; animation: wave .7s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+.beat { transform-box: fill-box; transform-origin: center; animation: beat 1.2s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.15); } }
+.shake { animation: shake .5s 3 !important; }
+@keyframes shake { 25% { transform: translateX(-10px) rotate(-6deg); } 75% { transform: translateX(10px) rotate(6deg); } }
+.dance { animation: dance .5s ease-in-out 6 !important; }
+@keyframes dance { 25% { transform: translateY(-14px) rotate(-8deg); } 75% { transform: translateY(-14px) rotate(8deg); } }
+.jump { animation: dance .45s ease-in-out infinite !important; }
+
+/* forms and buttons */
+form { display: flex; flex-direction: column; gap: 8px; width: 100%; text-align: left; }
+label { font-weight: 700; font-size: .9rem; }
+input[type="text"], input[type="password"] {
+  width: 100%; padding: 12px 16px; font: inherit; color: var(--ink); background: #fff;
+  border: 2px solid #ffc2da; border-radius: 999px; outline: none; transition: .2s;
+}
+input[type="text"]:focus, input[type="password"]:focus { border-color: var(--deep); box-shadow: 0 0 0 4px rgba(214, 51, 108, .2); }
+.btn {
+  border: 0; cursor: pointer; color: #fff; font-size: 1.1rem; font-weight: 700; padding: 11px 26px;
+  border-radius: 999px; background: linear-gradient(135deg, #ff7aa8, #d6336c); box-shadow: var(--glow);
+  transition: transform .2s, box-shadow .2s; animation: glowpulse 2.4s ease-in-out infinite; align-self: center;
+}
+.btn.alt { background: linear-gradient(135deg, #7c8cff, #5b5fe0); box-shadow: 0 6px 22px rgba(91, 95, 224, .45); }
+.btn:hover { transform: translateY(-3px) scale(1.06); }
+.btn:active { transform: scale(.92); }
+.btn:focus-visible, .round:focus-visible, .env:focus-visible, .cake-btn:focus-visible { outline: 3px solid #5b8cff; outline-offset: 3px; }
+@keyframes glowpulse { 50% { box-shadow: 0 6px 32px rgba(214, 51, 108, .8); } }
+[hidden] { display: none !important; }
+.err { color: #d6336c; font-weight: 700; min-height: 1.2em; }
+.pop { font-family: 'Baloo 2', cursive; font-size: 1.15rem; color: var(--deep); animation: pop .5s ease; }
+@keyframes pop { from { transform: scale(.5); opacity: 0; } 70% { transform: scale(1.1); } }
+
+/* page 3 message */
+.msg { white-space: pre-line; font-weight: 600; font-size: clamp(.9rem, 3.4vw, 1.05rem); min-height: 7.5em; }
+.sign { font-family: 'Caveat', cursive; font-size: 1.7rem; color: var(--deep); }
+
+/* cake */
+.cake-slot { flex: 1; display: flex; justify-content: center; }
+.cake { position: relative; width: 170px; height: 160px; margin: 0 auto; }
+.cake .plate { position: absolute; bottom: 0; left: 0; width: 100%; height: 12px; border-radius: 10px; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, .15); }
+.cake .tier { position: absolute; border-radius: 14px 14px 8px 8px; }
+.cake .t2 { width: 150px; height: 58px; left: 10px; bottom: 10px; background: #ffc4a3; }
+.cake .t1 { width: 104px; height: 48px; left: 33px; bottom: 66px; background: #ff7aa8; }
+.cake .tier::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 16px; border-radius: 14px 14px 10px 10px; background: #fff; }
+.cake .candles { position: absolute; left: 45px; width: 80px; bottom: 112px; display: flex; justify-content: space-between; }
+.cake .candles i { position: relative; width: 9px; height: 30px; border-radius: 4px; background: repeating-linear-gradient(45deg, #fff, #fff 5px, #7ad7f0 5px, #7ad7f0 10px); }
+.cake .candles b {
+  position: absolute; left: -1px; top: -19px; width: 11px; height: 17px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(#fff6a8, #ffb22e); box-shadow: 0 0 14px 4px rgba(255, 190, 60, .8); animation: flick .25s alternate infinite;
+}
+@keyframes flick { to { transform: scale(1.12, .9) rotate(4deg); } }
+.cake.celebrate .candles b { transform: scale(1.7); }
+.cake.celebrate { animation: dance .45s 3; }
+.cake.out .candles b { display: none; }
+.cake-btn { background: none; border: 0; cursor: pointer; padding: 6px; border-radius: 20px; transition: transform .2s; }
+.cake-btn:hover { transform: scale(1.06); }
+.cake-btn .cake { transform: scale(1.1); }
+
+/* glowing stars (page 6) */
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.stars span { position: absolute; font-size: 1.6rem; filter: drop-shadow(0 0 8px gold); animation: twinkle 1.4s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(.4) rotate(0); opacity: .2; } 50% { transform: scale(1.3) rotate(25deg); opacity: 1; } }
+
+/* envelope and letter */
+.env { position: relative; width: 210px; height: 140px; border: 0; cursor: pointer; border-radius: 12px; background: #ffd0e3; box-shadow: var(--glow); transition: transform .25s; animation: bob 2.6s ease-in-out infinite; }
+.env:hover { transform: scale(1.06); }
+.env-flap { position: absolute; inset: 0 0 auto 0; height: 62%; background: #ff9fc4; border-radius: 12px 12px 0 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.env-text { position: absolute; inset: auto 0 14px; font-family: 'Baloo 2'; font-weight: 700; color: var(--ink); }
+.env.gone { animation: poof .5s forwards; }
+@keyframes poof { to { transform: scale(.2) translateY(-60px); opacity: 0; } }
+.letter {
+  width: 100%; padding: 18px 20px; text-align: left; font-family: 'Caveat', cursive; font-size: clamp(1.15rem, 4.6vw, 1.5rem); line-height: 1.35;
+  background: #fffdf3 repeating-linear-gradient(transparent, transparent 31px, #f3d9e3 32px); border-radius: 8px; transform: rotate(-.8deg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .15); animation: unfold .6s ease; color: #5a3a48;
+}
+@keyframes unfold { from { transform: scaleY(.1) rotate(-.8deg); opacity: 0; } }
+.letter h3 { text-align: center; color: var(--deep); font-size: 1.5rem; margin-bottom: 6px; }
+.letter p { margin-bottom: 8px; opacity: 0; animation: fadeup .6s forwards; }
+@keyframes fadeup { from { transform: translateY(10px); } to { opacity: 1; } }
+.final { font-family: 'Baloo 2'; font-size: 1.25rem; color: var(--deep); min-height: 1.5em; }
+
+/* small screens and accessibility */
+@media (max-height: 640px) { .teddy { height: 90px; } .msg { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* login hint and still teddy */
+.hint { width: 100%; padding: 8px 14px; background: #fff; border: 2px dashed #ffb3cf; border-radius: 16px; font-weight: 700; }
+.hint b { color: var(--deep); }
+.teddy.still { animation: none !important; }
+
+/* login page stays clean: no floating balloons or symbols */
+body.login #bg { display: none; }
